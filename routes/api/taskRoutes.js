@@ -7,15 +7,21 @@ const { authMiddleware: auth } = require('../../utils/auth')
 // POST /api/projects/:projectId/tasks: Create a task
 router.post('/projects/:projectId/tasks', auth, async (req, res) => {
   try {
-    const project = await Project.findById(req.params.projectId);
 
+    const project = await Project.findById(req.params.projectId);
+    const { title, description, dueDate, priority, status } = req.body;
     // Verify parent project exists and user owns it
     if (!project || project.user.toString() !== req.user.id) {
       return res.status(404).json({ message: 'Project not found or unauthorized' });
     }
 
     const newTask = new Task({
-      ...req.body,
+      title,
+      description,
+      dueDate,
+      priority,
+      status,
+      user: req.user.id, // Taken from the auth middleware
       project: req.params.projectId
     });
 
@@ -36,6 +42,22 @@ router.get('/projects/:projectId/tasks', auth, async (req, res) => {
     }
 
     const tasks = await Task.find({ project: req.params.projectId });
+    res.json(tasks);
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+// GET /api/tasks: Get all tasks owned by the logged-in user
+router.get('/tasks', auth, async (req, res) => {
+  try {
+    const tasks = await Task.find({ user: req.user.id });
+
+    // Handle case where no tasks exist for this user
+    if (!tasks || tasks.length === 0) {
+      // Use 200 with an empty array so your frontend .map() doesn't crash
+      return res.status(200).json([]); 
+    }
+
     res.json(tasks);
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
@@ -65,6 +87,26 @@ router.put('/tasks/:taskId', auth, async (req, res) => {
     res.json(updatedTask);
   } catch (err) {
     res.status(400).json({ error: err.message });
+  }
+});
+
+// GET /api/tasks/:taskId: View a task (Complex Auth)
+router.get('/tasks/:taskId', auth, async (req, res) => {
+  try {
+    // 1. Find the task and populate its parent project
+    const task = await Task.findById(req.params.taskId).populate('project');
+
+    if (!task) {
+      return res.status(404).json({ message: 'Task not found' });
+    }
+
+    // 2. Verify that the logged-in user owns the parent project
+    if (task.project.user.toString() !== req.user.id) {
+      return res.status(401).json({ message: 'Unauthorized access' });
+    }
+    res.json(task);
+  } catch (err) {
+    res.status(500).json({ error: 'Server Error' });
   }
 });
 

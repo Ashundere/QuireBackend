@@ -9,6 +9,16 @@ const taskSchema = new Schema({
   description: {
     type: String
   },
+  dueDate:{
+    type: Date,
+    required: true
+  },
+    priority: {
+    type: String,
+    required: true,
+    enum: ['Low', 'Medium', 'High'], 
+    default: 'Low'
+  },
   status: {
     type: String,
     required: true,
@@ -19,7 +29,8 @@ const taskSchema = new Schema({
     type: Schema.Types.ObjectId,
     ref: 'Project', 
     required: true
-  }
+  },
+    user: { type: Schema.Types.ObjectId, ref: 'User', required: true }
 }, { timestamps: true });
 
 const Task = model('Task', taskSchema);

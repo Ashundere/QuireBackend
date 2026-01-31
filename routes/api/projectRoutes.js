@@ -6,10 +6,11 @@ const { authMiddleware: auth } = require('../../utils/auth')
 // POST /api/projects: Create a new project
 router.post('/projects', auth, async (req, res) => {
   try {
-    const { title, description } = req.body;
+    const { title, description, dueDate } = req.body;
     const newProject = new Project({
       title,
       description,
+      dueDate,
       user: req.user.id // Taken from the auth middleware
     });
     const savedProject = await newProject.save();
