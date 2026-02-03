@@ -52,9 +52,7 @@ router.get('/tasks', auth, async (req, res) => {
   try {
     const tasks = await Task.find({ user: req.user.id });
 
-    // Handle case where no tasks exist for this user
     if (!tasks || tasks.length === 0) {
-      // Use 200 with an empty array so your frontend .map() doesn't crash
       return res.status(200).json([]); 
     }
 
@@ -67,14 +65,14 @@ router.get('/tasks', auth, async (req, res) => {
 // PUT /api/tasks/:taskId: Update a task (Complex Auth)
 router.put('/tasks/:taskId', auth, async (req, res) => {
   try {
-    // 1. Find the task and populate its parent project
+
     const task = await Task.findById(req.params.taskId).populate('project');
 
     if (!task) {
       return res.status(404).json({ message: 'Task not found' });
     }
 
-    // 2. Verify that the logged-in user owns the parent project
+
     if (task.project.user.toString() !== req.user.id) {
       return res.status(401).json({ message: 'Unauthorized access' });
     }
