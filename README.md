@@ -1,4 +1,4 @@
-# Backend Development
+# Quire Backend
 
 This is a server that connects to MongoDB in order to register/login as a user to create projects and tasks.
 
