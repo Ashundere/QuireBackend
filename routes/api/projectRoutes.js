@@ -11,7 +11,7 @@ router.post('/projects', auth, async (req, res) => {
       title,
       description,
       dueDate,
-      user: req.user.id // Taken from the auth middleware
+      user: req.user.id
     });
     const savedProject = await newProject.save();
     res.status(201).json(savedProject);

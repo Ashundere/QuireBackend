@@ -31,6 +31,8 @@ POST /api/projects/:projectId/tasks: Create a task
 
 GET /api/projects/:projectId/tasks: Get all tasks for a project
 
+GET /api/tasks: Get all tasks owned by the logged-in user
+
 PUT /api/tasks/:taskId: Update a task (Ownership check)
 
 DELETE /api/tasks/:taskId: Delete a task (Ownership check)

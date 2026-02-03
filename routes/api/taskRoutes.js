@@ -10,7 +10,7 @@ router.post('/projects/:projectId/tasks', auth, async (req, res) => {
 
     const project = await Project.findById(req.params.projectId);
     const { title, description, dueDate, priority, status } = req.body;
-    // Verify parent project exists and user owns it
+ 
     if (!project || project.user.toString() !== req.user.id) {
       return res.status(404).json({ message: 'Project not found or unauthorized' });
     }
@@ -21,7 +21,7 @@ router.post('/projects/:projectId/tasks', auth, async (req, res) => {
       dueDate,
       priority,
       status,
-      user: req.user.id, // Taken from the auth middleware
+      user: req.user.id,
       project: req.params.projectId
     });
 
@@ -91,14 +91,14 @@ router.put('/tasks/:taskId', auth, async (req, res) => {
 // GET /api/tasks/:taskId: View a task (Complex Auth)
 router.get('/tasks/:taskId', auth, async (req, res) => {
   try {
-    // 1. Find the task and populate its parent project
+
     const task = await Task.findById(req.params.taskId).populate('project');
 
     if (!task) {
       return res.status(404).json({ message: 'Task not found' });
     }
 
-    // 2. Verify that the logged-in user owns the parent project
+
     if (task.project.user.toString() !== req.user.id) {
       return res.status(401).json({ message: 'Unauthorized access' });
     }
