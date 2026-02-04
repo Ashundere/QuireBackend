@@ -29,7 +29,7 @@ Tasks:
 
 POST /api/projects/:projectId/tasks: Create a task
 
-GET /api/projects/:projectId/tasks: Get all tasks for a project
+GET /api/projects/tasks/:projectId: Get all tasks for a project
 
 GET /api/tasks: Get all tasks owned by the logged-in user
 
