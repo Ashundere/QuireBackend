@@ -41,11 +41,14 @@ DELETE /api/tasks/:taskId: Delete a task (Ownership check)
 
 ## Getting Started
 
-Make sure you have a .env file with the following variables:
+Make sure you have a .env file with the following variable:
 
 MONGO_URI
+
 PORT
+
 JWT_SECRET
+
 CLIENT_ORIGIN
 
 
