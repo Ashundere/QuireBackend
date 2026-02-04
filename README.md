@@ -41,6 +41,21 @@ DELETE /api/tasks/:taskId: Delete a task (Ownership check)
 
 ## Getting Started
 
+### Link
+
+Repository:
+
+Quire Frontend: https://github.com/Ashundere/QuireFrontend
+
+
+
+Live:
+
+Quire Backend: https://quirebackend.onrender.com
+
+Quire Application: https://quirefrontend.onrender.com
+
+
 ### Dependencies
 
 Express.js
