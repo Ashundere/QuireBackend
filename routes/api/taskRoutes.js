@@ -33,7 +33,7 @@ router.post('/projects/:projectId/tasks', auth, async (req, res) => {
 });
 
 // GET /api/projects/:projectId/tasks: Get all tasks for a project
-router.get('/projects/:projectId/tasks', auth, async (req, res) => {
+router.get('/projects/tasks/:projectId', auth, async (req, res) => {
   try {
     const project = await Project.findById(req.params.projectId);
 
